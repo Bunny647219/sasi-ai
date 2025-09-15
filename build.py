@@ -101,6 +101,7 @@ def build_windows():
     cmd = [
         "pyinstaller",
         "--clean",
+        "--noconfirm",
         "--windowed",
         "--name=Interview Corvus",
         f"--add-data={add_data_param}",
@@ -108,8 +109,6 @@ def build_windows():
         "--hidden-import=tiktoken_ext.openai_public",
         "--hidden-import=tiktoken_ext",
         "--hidden-import=keyring.backends.Windows",
-        "--paths=venv/Lib/site-packages",
-        f"--paths={sys.base_prefix}",
         "launcher.py"
     ]
 
