@@ -17,8 +17,17 @@ def clean_build_dirs():
     dirs_to_clean = ["build", "dist"]
     for dir_name in dirs_to_clean:
         if os.path.exists(dir_name):
-            shutil.rmtree(dir_name)
-            print(f"Очищена директория: {dir_name}")
+            try:
+                shutil.rmtree(dir_name)
+                print(f"Очищена директория: {dir_name}")
+            except PermissionError as e:
+                print(f"Предупреждение: Не удалось очистить {dir_name} из-за блокировки файлов: {e}")
+                print("Убедитесь, что приложение не запущено и повторите попытку.")
+                return False
+            except Exception as e:
+                print(f"Ошибка при очистке {dir_name}: {e}")
+                return False
+    return True
 
 
 def get_version():
@@ -99,7 +108,9 @@ def build_windows():
         "--hidden-import=tiktoken_ext.openai_public",
         "--hidden-import=tiktoken_ext",
         "--hidden-import=keyring.backends.Windows",
-        "interview_corvus/main.py"
+        "--paths=venv/Lib/site-packages",
+        f"--paths={sys.base_prefix}",
+        "launcher.py"
     ]
 
     try:
@@ -208,7 +219,8 @@ def main():
         sys.exit(1)
 
     # Очищаем предыдущие сборки
-    clean_build_dirs()
+    if not clean_build_dirs():
+        sys.exit(1)
 
     # Определяем, какую сборку запускать
     if len(sys.argv) > 1:

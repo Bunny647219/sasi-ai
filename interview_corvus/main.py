@@ -7,10 +7,10 @@ import sys
 from PyQt6.QtCore import Qt
 from PyQt6.QtWidgets import QApplication
 
-from interview_corvus.config import settings
-from interview_corvus.core.hotkey_manager import HotkeyManager
-from interview_corvus.invisibility.invisibility_manager import InvisibilityManager
-from interview_corvus.ui.main_window import MainWindow
+from .config import settings
+from .core.hotkey_manager import HotkeyManager
+from .invisibility.invisibility_manager import InvisibilityManager
+from .ui.main_window import MainWindow
 
 
 def setup_environment():
