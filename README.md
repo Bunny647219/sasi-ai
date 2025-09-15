@@ -1,10 +1,5 @@
 # Interview Corvus
 
-> **Created by [Nikolay Pavlin](https://t.me/pavlin_share)** - Follow my Telegram channel for updates, tips, and more useful tools!
-> 
-> Support this project: [Boosty](https://boosty.to/nikolay-pavlin/donate) | TRC20: `TE685e5rWAebT2JSCpcLW9UEVCfGLGaqRN`
-
-![example](img/example.png)
 
 Interview Corvus is an AI-powered invisible assistant designed specifically for technical coding interviews. Named after the corvid family of birds (crows, ravens) known for their exceptional intelligence, this application offers real-time coding solutions while remaining invisible during screen sharing sessions.
 
